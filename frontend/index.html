@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Eco Heat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="chillax.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<style>
+
+</style>
+<body>
+<img src="/img/bottle.png" class="bottle">
+<img src="/img/hand.png" class="hand">
+<img src="/img/earth.png" class="earth">
+<header class="fade-down">
+    <div class="header-item item logo" style="border: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout-icon lucide-sprout"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/></svg>
+        <h3>EcoPro</h3>
+    </div>
+    <nav class="header-item nav">
+        <a href="#home" class="nav-link active">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <h3>Дом</h3>
+        </a>
+        <a href="#create" class="nav-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-chevron-right-icon lucide-circle-chevron-right"><circle cx="12" cy="12" r="10"/><path d="m10 8 4 4-4 4"/></svg>
+            <h3>Создание</h3>
+        </a>
+        <a href="#mapping" class="nav-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-icon lucide-map"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+            <h3>Карта</h3>
+        </a>
+    </nav>
+    <div class="header-item item contacts" style="padding: 10px 60px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <h3>Контакт</h3>
+    </div>
+</header>
+<main class="main1">
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h4 class="fade-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap-icon lucide-zap"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Безопасность Здоровья</h4>
+            <div class="h1 fade-right">
+                <div>
+                    <h1 style="color: #C5E384;">Чистый</h1>
+                    <h1>Воздух</h1>
+                </div>
+                <div>
+                    <h1>Здоровая</h1>
+                    <h1 style="color: #C5E384;">Жизнь</h1>
+                </div>
+            </div>
+            <div class="description">
+                <h4 style="margin-bottom: 10px;" class="zoom-out">Изучение и создание безопасной жизни для жителей нашей планеты</h4>
+                <button class="scroll-btn fade-left" data-target="block1"><h4>Дальше</h4><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right-icon lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+            </div>            
+            <div class="stats fade-down">
+                <div class="stats-item">
+                    <h1 class="item-big">1,5°</h1>
+                    <h4 class="item-small">Нагрев Земли за 21 месяц</h4>
+                </div>
+                <div class="stats-item">
+                    <h1 class="item-big">2041</h1>
+                    <h4 class="item-small">Год пика таяния ледников</h4>
+                </div>
+                <div class="stats-item">
+                    <h1 class="item-big">24%</h1>
+                    <h4 class="item-small">Земли перегрета</h4>
+                </div>
+            </div>
+        </div>
+        <div class="hero-img fade-down">
+            <img src="/img/hero.jpg">
+            <div class="list">
+                <img src="/img/list.png">
+                <h3>Сохрани Землю</h3>
+            </div>
+        </div>
+    </section>
+    <section class="problem-section" id="block1">
+        <div class="problem-header">
+            <h2 class="fade-right">Городской тепловой остров</h2>
+            <h3 class="problem-text fade-left">
+                По всему миру в больших городах наблюдается явление, известное как «городской остров тепла».
+            </h3>
+            <h3 class="problem-text fade-right">
+                Это происходит, когда городские районы становятся значительно теплее окружающих сельских территорий из-за человеческой деятельности и плотной застройки.
+            </h3>
+        </div>
+        </div>
+        <div class="problem-cards fade-down" id="problem-cards">
+            <div class="problem-card one" onclick="expandCard(this)">
+                <div class="problem-power one fade-right">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="yellow" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="yellow" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="yellow" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                </div>
+                <div class="problem-card-text fade-down">
+                    <h2 >Плотная</h2>
+                    <h2>планировка</h2>
+                    <h3 class="old-text">Это структурная проблема: «каньоны» из домов запирают нагретый воздух внутри.</h3>
+                    <div class="new-text">
+                        <img src="/img/new-text-one.jpg">
+                        <div>
+                            <h3>Эффект «теплового острова»: Бетон и асфальт накапливают тепло, а из-за отсутствия сквозняков и зелени город не остывает даже ночью. Температура в центре может быть на 5–10 градусов выше, чем в пригороде.</h3>
+                            <h3>Ухудшение качества воздуха: Высокие дома образуют «городские каньоны». Выхлопные газы и пыль не выдуваются ветром, а застаиваются на уровне дыхания человека.</h3>
+                            <h3>Проблемы с ливневками: Из-за сплошного покрытия почва не впитывает воду. Любой сильный дождь превращается в локальное наводнение, так как канализация не справляется с объемом.</h3>
+                            <h3>Световое и шумовое загрязнение: Постоянный гул и избыток искусственного света нарушают биоритмы людей и выживают из города птиц и полезных насекомых.</h3>
+                            <h3>Дефицит биоразнообразия: «Закатывание в бетон» уничтожает естественные экосистемы. Вместо парков остаются лишь чахлые деревья в кадках, которые не справляются с фильтрацией воздуха.</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="problem-card two" onclick="expandCard(this)">
+                <div class="problem-power two fade-right">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="orange" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="orange" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="orange" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="orange" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                </div>
+                <div class="problem-card-text fade-down">
+                    <h2>Отсутствие растительности</h2>
+                    <h3 class="old-text">Если материалы активно греют, то дефицит деревьев лишает город механизма «сброса» температуры.</h3>
+                    <div class="new-text">
+                        <img src="/img/new-text-two.jfif">
+                        <div>
+                            <h3>Ухудшение качества воздуха: Без деревьев и кустарников, которые действуют как «зеленые легкие», поглощая углекислый газ и выделяя кислород, воздух становится токсичным, накапливая выхлопные газы и пыль.</h3>
+                            <h3>Эффект «теплового острова»: Отсутствие тени и испарения влаги растениями приводит к резкому повышению температуры воздуха, что вызывает частые засухи и экстремальную жару.</h3>
+                            <h3>Эрозия почв и наводнения: Растительность сдерживает почву, а её отсутствие приводит к эрозии, а также к наводнениям, так как дождевая вода не впитывается, а быстро стекает, перегружая ливневую канализацию.</h3>
+                            <h3>Исчезновение биоразнообразия: Уничтожение растений ведет к исчезновению насекомых, птиц и других животных, что нарушает хрупкое экологическое равновесие.</h3>
+                            <h3>Шумовое и пылевое загрязнение: Зеленые насаждения служат естественным барьером для шума и пыли, без них город становится шумным и грязным.</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="problem-card three" onclick="expandCard(this)">
+                <div class="problem-power three fade-right">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="red" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="red" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="red" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="red" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="red" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star-icon lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                </div>
+                <div class="problem-card-text fade-down">
+                    <h2>Материалы застройки</h2>
+                    <h3 class="old-text">Асфальт и бетон. Именно они превращают город в огромный «теплоаккумулятор».</h3>
+                    <div class="new-text">
+                        <img src="/img/new-text-three.jfif">
+                        <div>
+                            <h3>Нарушение гидрологического цикла: Асфальт и бетон не пропускают воду, что резко уменьшает ее просачивание в почву (инфильтрацию). Это приводит к увеличению поверхностного стока, перегрузке ливневых канализаций и повышению риска затоплений.</h3>
+                            <h3>Эффект «теплового острова»: Городские покрытия поглощают солнечную энергию и сильно нагреваются, повышая температуру воздуха в городе на несколько градусов по сравнению с окрестностями. Это увеличивает потребность в кондиционировании и ухудшает качество воздуха.</h3>
+                            <h3>Загрязнение воздуха и почвы (особенно асфальт): Асфальт содержит битум, который при нагревании свыше 25 °C начинает выделять в воздух токсичные и канцерогенные вещества, включая полиароматические углеводороды (ПАУ). При разрушении асфальта образуется пыль, содержащая вредные вещества.</h3>
+                            <h3>Гибель экосистем: Под бетоном и асфальтом погибает почвенный покров, прекращается обмен кислородом и влагой, что уничтожает микроорганизмы, червей и приводит к деградации зеленых насаждений.</h3>
+                            <h3>Увеличение отходов: Бетонные покрытия долговечны (30-40 лет), но их утилизация энергоемка. Асфальт же не разлагается биологическим путем и часто отправляется на свалки, если не используется вторичная переработка.</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-arrow-box">
+            <button class="slider-arrow left fade-left"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-big-left-icon lucide-arrow-big-left"><path d="M10.793 19.793a.707.707 0 0 0 1.207-.5V16a1 1 0 0 1 1-1h6a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-6a1 1 0 0 1-1-1V4.707a.707.707 0 0 0-1.207-.5l-6.94 6.94a1.207 1.207 0 0 0 0 1.707z"/></svg></button>
+            <button class="slider-arrow right fade-right"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-big-right-icon lucide-arrow-big-right"><path d="M13.207 19.793a.707.707 0 0 1-1.207-.5V16a1 1 0 0 0-1-1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h6a1 1 0 0 0 1-1V4.707a.707.707 0 0 1 1.207-.5l6.94 6.94a1.207 1.207 0 0 1 0 1.707z"/></svg></button>
+        </div>
+        <button class="scroll-btn fade-down" data-target="main2"><h4>Дальше</h4><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right-icon lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+    </section>
+    <section class="main2" id="main2">
+        <section class="content" id="create">
+            <section class="hero1">
+                <h1>Процесс создания проекта</h1>
+                <h2>Его можно разделить на три основных этапа</h2>
+                <button class="scroll-trigger first-button" data-target="main2">Прокрутить вниз</button>
+            </section>
+            <section class="at-first">
+                <h1 class="reveal-text">Идея</h1>
+                <div class="desc">
+                    <h3 class="reveal-text">
+                        Современные города сталкиваются с проблемой городских тепловых островов — участков, где температура значительно выше, чем в окружающих районах. Основными причинами этого становятся плотная застройка, большое количество асфальта и бетона, а также недостаток зелёных насаждений.
+                        Эта проблема влияет не только на комфорт жителей, но и на экологию, здоровье людей и энергопотребление города. Именно поэтому возникла идея создать проект, который поможет наглядно анализировать такие зоны и искать способы снижения перегрева городской среды.
+                        Цель проекта — показать, как современные технологии, спутниковые данные и программный анализ могут помочь в решении экологических проблем мегаполисов.
+                    </h3>
+                </div>
+            </section>
+            <section class="at-first">
+                <h1 class="reveal-text">Программа</h1>
+                <div class="desc">
+                    <h3 class="reveal-text">
+                        Для создания программы использовался язык программирования Python, так как он хорошо подходит для обработки данных, анализа информации и работы со спутниковыми снимками. Для получения и обработки данных применялись инструменты дистанционного зондирования Земли, а также платформа Google Earth Engine, позволяющая работать с большими массивами спутниковой информации.
+                        С помощью программы проводился анализ температуры поверхности города, сравнение различных районов и выявление зон перегрева. Для визуализации результатов использовались графики, карты и таблицы, что делало данные более понятными и удобными для дальнейшего исследования.
+                        Основная задача программы — автоматически находить участки с повышенной температурой и помогать определять причины появления городских тепловых островов.
+                    </h3>
+                </div>
+            </section>
+            <section class="at-first">
+                <h1 class="reveal-text">Сайт</h1>
+                <div class="desc">
+                    <h3 class="reveal-text">
+                        Сайт был разработан как интерактивная презентация проекта, позволяющая удобно представить результаты исследования. Для его создания использовались HTML, CSS и JavaScript — основные технологии веб-разработки.
+                        HTML отвечал за структуру страниц и размещение контента, CSS использовался для оформления дизайна, анимаций и адаптивности сайта, а JavaScript — для создания интерактивных элементов, плавных переходов и динамических блоков.
+                        Также большое внимание уделялось визуальной части: были добавлены карточки, анимации появления элементов, интерактивные секции и современный интерфейс, чтобы сделать сайт не только информативным, но и привлекательным для пользователя.
+                    </h3>
+                </div>
+                <button class="scroll-btn" data-target="mapping" style="z-index: 1;"><h4>Дальше</h4><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right-icon lucide-arrow-up-right"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+            </section>
+        </section>
+    </section>
+    <section class="map-section fade-down" id="mapping">
+        <div class="map-info" id="map-section">
+            <h3 class="fade-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap-icon lucide-zap"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Основной продукт</h3>
+            <h1 class="fade-right">Интерактивная карта</h1>
+            <div class="map-description">
+                <h3 class="fade-left">Интерактивная карта показывает распределение температуры по городу и помогает выявить зоны перегрева. Красные и оранжевые участки обозначают районы с высокой температурой — обычно это места с плотной застройкой, большим количеством асфальта и недостатком зелёных насаждений.</h3>
+                <h3 class="fade-right">Зелёные и синие зоны, наоборот, указывают на парки, водоёмы и территории с более комфортным микроклиматом.</h3>
+                <h3 class="fade-left">Такая карта позволяет сравнивать районы, анализировать влияние озеленения и наглядно видеть, как можно снизить эффект городских тепловых островов.</h3>
+            </div>
+        </div>
+        <div class="map-box" id="myBlock">
+            <div id="controls" class="controls">
+                <div class="search fade-left">
+                    <input type="text" id="cityInput" placeholder="Город">
+                    <button id="analyzeCity"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-icon lucide-search"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+                </div>
+                <div class="controls-button fade-right">
+                    <button onclick="setMode('heat')"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thermometer-icon lucide-thermometer"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg> Тепло</button>
+                    <button onclick="setMode('trees')"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trees-icon lucide-trees"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg> Озеленение</button>
+                    <button class="full" id="fullscreenBtn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-expand-icon lucide-expand"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg></button>
+                </div>
+            </div>
+            <div id="map" class="map zoom-in"></div>
+        </div>
+    </section>
+</main>
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>Компания</h4>
+            <ul>
+                <li><a href="/about">О нас</a></li>
+                <li><a href="/contacts">Контакты</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Контакты</h4>
+            <p>Email: <a href="mailto:info@example.com">info@example.com</a></p>
+            <p>Телефон: <a href="tel:+78000000000">8 800 000 00 00</a></p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Название компании. Все права защищены.</p>
+    </div>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  const options = {
+    root: null, // viewport
+    threshold: 0.4 // Ссылка станет активной, когда 60% блока войдет в экран
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        navLinks.forEach((link) => link.classList.remove("active"));
+        const id = entry.target.getAttribute("id");
+        const activeLink = document.querySelector(`[href="#${id}"]`);
+        if (activeLink) activeLink.classList.add("active");
+      }
+    });
+  }, options);
+
+  sections.forEach((section) => observer.observe(section));
+});
+</script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
