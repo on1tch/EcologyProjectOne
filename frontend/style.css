@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 :root {
-    --dark-back:     /* Внутреннее свечение */
+    --dark-back:
     radial-gradient(circle at 50% 100%, #08100C 45%, #C5E384 50%, #08100C 60%);
     --light-color: #C5E384;
     --dark-color: #200F07;
